@@ -9,12 +9,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2530'/%3E%3Cpath d='M32 12C17-7 5 15 19 33l20 22 8-7-20-22c-8-9 3-17 10-7z' fill='%23e42e4c'/%3E%3Cpath d='M32 12C47-7 59 15 45 33L25 55l-8-7 20-22c8-9-3-17-10-7z' fill='%23c91f40'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=tabs-1">
+  <link rel="stylesheet" href="styles.css?v=global-1">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="tour.js?v=editorial-1"></script>
   <script defer src="tabs.js?v=tabs-1"></script>
   <script defer src="news.js?v=tabs-1"></script>
   <script defer src="statistics.js?v=tabs-1"></script>
+  <script defer src="global.js?v=global-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#stop-title">Skip to the story</a>
@@ -81,17 +82,46 @@
         <div class="resource-intro">
           <p class="eyebrow">DATA &amp; EVIDENCE</p>
           <h1>Statistics</h1>
-          <p>Explore global HIV estimates and a selected country comparison. The charts show adult HIV prevalence, which measures the share of people ages 15–49 living with HIV. It is not a measure of new infections or of PEPFAR's effect.</p>
+          <p>Explore UNAIDS global estimates for 1990–2025, regional changes, and a worldwide adult HIV prevalence map. A separate comparison follows six countries from 1990–2024. These measures describe the epidemic; they do not estimate PEPFAR's effect.</p>
         </div>
         <section class="global-stats" aria-labelledby="global-stats-title">
           <div class="section-heading"><div><p class="eyebrow">GLOBAL PICTURE</p><h2 id="global-stats-title">2025 at a glance</h2></div><a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer">UNAIDS fact sheet ↗</a></div>
           <div class="stat-cards">
-            <div><strong>41.0m</strong><span>people living with HIV</span></div>
-            <div><strong>1.2m</strong><span>people newly acquiring HIV</span></div>
-            <div><strong>32.1m</strong><span>people accessing treatment</span></div>
-            <div><strong>570k</strong><span>AIDS-related deaths</span></div>
+            <div><strong>41.0m</strong><span>people living with HIV</span><small>35.3–47.5m estimated range</small></div>
+            <div><strong>1.2m</strong><span>people newly acquiring HIV</span><small>0.95–1.7m estimated range</small></div>
+            <div><strong>32.1m</strong><span>people accessing treatment</span><small>28.2–33.4m estimated range</small></div>
+            <div><strong>570k</strong><span>AIDS-related deaths</span><small>430–780k estimated range</small></div>
           </div>
-          <p class="chart-note">UNAIDS global estimates for 2025. These are rounded central estimates; uncertainty ranges and definitions are in the <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer">source fact sheet</a>.</p>
+          <p class="chart-note">UNAIDS global estimates for 2025. The ranges are published uncertainty bounds, not intervals calculated by this site. See the <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer">source fact sheet</a>.</p>
+        </section>
+        <section class="global-dashboard" aria-label="Global trends and worldwide country map">
+          <section class="global-block" aria-labelledby="global-trend-title">
+            <div class="section-heading"><div><p class="eyebrow">1990–2025 · UNAIDS 2026 ESTIMATES</p><h2 id="global-trend-title">Global HIV trend</h2></div><a href="https://www.unaids.org/en/resources/documents/2026/HIV_estimates_with_uncertainty_bounds_1990-present" target="_blank" rel="noopener noreferrer">Open the source data ↗</a></div>
+            <div class="global-metric-controls" role="group" aria-label="Choose global trend indicator">
+              <button type="button" class="global-metric-button active" data-metric="newInfections" aria-pressed="true">New infections</button>
+              <button type="button" class="global-metric-button" data-metric="aidsDeaths" aria-pressed="false">AIDS-related deaths</button>
+              <button type="button" class="global-metric-button" data-metric="livingWithHiv" aria-pressed="false">Living with HIV</button>
+            </div>
+            <div class="global-chart-card"><svg id="global-trend-chart" viewBox="0 0 820 330" role="img" aria-label="Global HIV trend chart, 1990 to 2025"></svg><p id="global-trend-summary" class="chart-summary" aria-live="polite">Loading the global trend…</p></div>
+            <p class="chart-note">The line joins annual UNAIDS point estimates. The shaded band shows their published lower and upper bounds. Hover or focus a point for exact values; each indicator uses its own scale.</p>
+            <details class="data-details"><summary>Read the annual global values as a table</summary><div class="data-table-wrap"><table id="global-data-table"><thead><tr><th scope="col">Year</th><th scope="col">New infections</th><th scope="col">AIDS-related deaths</th><th scope="col">People living with HIV</th></tr></thead><tbody></tbody></table></div></details>
+          </section>
+          <section class="global-block" aria-labelledby="regional-title">
+            <div class="section-heading"><div><p class="eyebrow">2010–2025 CHANGE</p><h2 id="regional-title">Progress differs by region</h2></div><a href="https://www.unaids.org/en/resources/documents/2026/2026-WAD-report" target="_blank" rel="noopener noreferrer">2026 Global AIDS Update ↗</a></div>
+            <p>New HIV infections fell 42% globally between 2010 and 2025, but increased in some regions. The bars use the regional percentage changes published in Figure 1.1 of the 2026 UNAIDS report.</p>
+            <div id="regional-chart" class="regional-chart" role="img" aria-label="Regional percentage change in new HIV infections, 2010 to 2025"></div>
+            <p class="chart-note">These are changes in the estimated number of new infections, not adult HIV prevalence. The percentages are transcribed from the report, not recalculated from rounded values.</p>
+            <aside class="pepfar-context"><span class="eyebrow">PEPFAR CONTEXT</span><p>UNAIDS estimates that PEPFAR-funded HIV prevention services reached 2.3 million adolescent girls and young women across sub-Saharan Africa in 2024. The <a href="https://www.unaids.org/en/resources/documents/2026/2026-WAD-report" target="_blank" rel="noopener noreferrer">2026 report</a> says much of this programming has since shifted or been suspended. This reach count is distinct from HIV incidence and prevalence.</p></aside>
+          </section>
+          <section class="global-block" aria-labelledby="world-map-title">
+            <div class="section-heading"><div><p class="eyebrow">COUNTRY SNAPSHOTS</p><h2 id="world-map-title">Worldwide adult HIV prevalence</h2></div><a href="https://aidsinfo.unaids.org/" target="_blank" rel="noopener noreferrer">Explore complete UNAIDS data ↗</a></div>
+            <p>Select a year and country to view the published percentage of adults ages 15–49 living with HIV. Markers show approximate country reference points, not patient or clinic locations.</p>
+            <div class="world-map-controls"><label for="world-year">Year</label><select id="world-year"><option>1990</option><option>2000</option><option>2010</option><option selected>2025</option></select><label for="world-country">Country</label><select id="world-country"><option value="">Choose a country</option></select><span id="world-count" role="status"></span></div>
+            <div class="world-map-layout"><div id="world-map" role="region" aria-label="Worldwide map of adult HIV prevalence"></div><aside class="world-country-detail" aria-live="polite"><p class="eyebrow">SELECTED COUNTRY</p><h3 id="world-country-name">Choose a country</h3><strong id="world-country-value">—</strong><p id="world-country-note">Select a marker or country name to see the published value.</p><a href="https://www.unaids.org/en/resources/documents/2026/HIV_estimates_with_uncertainty_bounds_1990-present" target="_blank" rel="noopener noreferrer">UNAIDS estimate source ↗</a></aside></div>
+            <div class="world-map-legend" aria-label="Adult prevalence legend"><span><i class="world-bin world-bin-low"></i>&lt;0.1%</span><span><i class="world-bin world-bin-one"></i>0.1–0.9%</span><span><i class="world-bin world-bin-two"></i>1–4.9%</span><span><i class="world-bin world-bin-three"></i>5–9.9%</span><span><i class="world-bin world-bin-four"></i>10% or more</span></div>
+            <p class="chart-note">Only countries with a published estimate and reference coordinates appear. “&lt;0.1%” remains below the publication threshold; it is not zero. Values are from the UNAIDS 2026 estimate vintage and may be revised.</p>
+          </section>
+          <p id="global-status" role="status" class="chart-note">Loading UNAIDS country data…</p>
         </section>
         <section class="country-dashboard" aria-labelledby="country-title">
           <div class="section-heading"><div><p class="eyebrow">SELECTED COUNTRIES</p><h2 id="country-title">HIV prevalence over time</h2></div><a href="https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS" target="_blank" rel="noopener noreferrer">World Bank indicator ↗</a></div>
@@ -113,14 +143,17 @@
             <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer"><strong>UNAIDS fact sheet ↗</strong><span>Global and regional estimates, with links to country data.</span></a>
             <a href="https://aidsinfo.unaids.org/" target="_blank" rel="noopener noreferrer"><strong>UNAIDS AIDSinfo ↗</strong><span>Country-level HIV indicators and time series.</span></a>
             <a href="https://www.who.int/data/gho/data/themes/hiv-aids" target="_blank" rel="noopener noreferrer"><strong>WHO Global Health Observatory ↗</strong><span>HIV burden, mortality, testing, and response indicators.</span></a>
-            <a href="https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS" target="_blank" rel="noopener noreferrer"><strong>World Bank indicator ↗</strong><span>Download the country prevalence series used in these charts.</span></a>
+            <a href="https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS" target="_blank" rel="noopener noreferrer"><strong>World Bank indicator ↗</strong><span>Download the adult prevalence series used in the six-country comparison.</span></a>
             <a href="https://blogs.worldbank.org/en/opendata/3-important-charts-world-aids-day" target="_blank" rel="noopener noreferrer"><strong>World Bank: three AIDS charts ↗</strong><span>Historical context for global infection and mortality trends.</span></a>
+            <a href="https://www.unaids.org/en/resources/documents/2026/2026-WAD-report" target="_blank" rel="noopener noreferrer"><strong>2026 Global AIDS Update ↗</strong><span>2025 global estimates, regional changes, service access, and financing.</span></a>
+            <a href="https://www.unaids.org/en/resources/documents/2026/HIV_estimates_with_uncertainty_bounds_1990-present" target="_blank" rel="noopener noreferrer"><strong>UNAIDS 2026 estimate series ↗</strong><span>Annual global figures with uncertainty and country prevalence snapshots.</span></a>
             <a href="https://www.unaids.org/en/UNAIDS-global-AIDS-update-2025" target="_blank" rel="noopener noreferrer"><strong>2025 Global AIDS Update ↗</strong><span>Regional gaps, prevention tools, and financing analysis.</span></a>
             <a href="https://www.cdc.gov/global-hiv-tb/php/data/index.html" target="_blank" rel="noopener noreferrer"><strong>CDC global HIV and TB data ↗</strong><span>How CDC uses data in PEPFAR-supported programs.</span></a>
             <a href="https://www.cdc.gov/hiv-data/" target="_blank" rel="noopener noreferrer"><strong>CDC U.S. HIV data ↗</strong><span>United States surveillance and prevention indicators.</span></a>
             <a href="https://mer.amfar.org/" target="_blank" rel="noopener noreferrer"><strong>amfAR PEPFAR MER database ↗</strong><span>PEPFAR program results for treatment, testing, and prevention.</span></a>
             <a href="https://data.pepfar.gov/" target="_blank" rel="noopener noreferrer"><strong>PEPFAR data portal ↗</strong><span>Program results and country dashboards.</span></a>
           </div>
+          <p class="chart-note">The global charts and worldwide map use UNAIDS 2026 estimates; the six-country comparison uses the World Bank series last updated in November 2026. See <a href="STATISTICS_SOURCES.md">statistics sources and methods</a> for definitions, coverage, and extraction details.</p>
         </section>
       </div>
     </section>

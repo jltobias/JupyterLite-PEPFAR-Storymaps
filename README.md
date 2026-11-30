@@ -18,7 +18,7 @@ This open project is being developed as an interactive, accessible collection of
 | --- | --- |
 | **PEPFAR Map Tour** | [Explore the live, source-linked map tour](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/) — follow dated stops across places that shaped PEPFAR and the HIV response. |
 | **PEPFAR news** | [Browse the News tab](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/#news) or [read NEWS.md](NEWS.md) — reporting from 2003 onward, grouped by year with the newest first. |
-| **HIV statistics** | [Explore the Statistics tab](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/#statistics) — sourced global estimates, selected country trends, a comparison map, and links to full data portals. |
+| **HIV statistics** | [Explore the Statistics tab](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/#statistics) — switch global indicators, inspect uncertainty bands and regional change, select countries on a worldwide map, compare six country trends, and follow links to full data portals. [Sources and methods](map-tour/STATISTICS_SOURCES.md). |
 | **Jupyter Book** | [Jupyter Book documentation](https://jupyterbook.org/) — the framework intended for the project's narrative and reproducible research book. |
 | **JupyterLite Lab** | [Try JupyterLite Lab](https://jupyterlite.readthedocs.io/en/stable/try/lab) — run notebooks in the browser; this is the upstream demo. |
 | **StoryMap Tour Explorer** | [Try JupyterGIS in JupyterLite](https://jupytergis.readthedocs.io/en/latest/lite/lab/index.html) · [JupyterGIS interface and first-layers tour](https://jupytergis.readthedocs.io/en/latest/getting_started/index.html) · [ArcGIS StoryMaps](https://storymaps.arcgis.com/) |
