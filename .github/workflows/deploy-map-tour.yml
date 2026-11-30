@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "map-tour/**"
+      - "NEWS.md"
       - ".github/workflows/deploy-map-tour.yml"
   workflow_dispatch:
 
@@ -26,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - run: cp NEWS.md map-tour/NEWS.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: map-tour

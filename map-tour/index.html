@@ -9,18 +9,26 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2530'/%3E%3Cpath d='M32 12C17-7 5 15 19 33l20 22 8-7-20-22c-8-9 3-17 10-7z' fill='%23e42e4c'/%3E%3Cpath d='M32 12C47-7 59 15 45 33L25 55l-8-7 20-22c8-9-3-17-10-7z' fill='%23c91f40'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=editorial-1">
+  <link rel="stylesheet" href="styles.css?v=tabs-1">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="tour.js?v=editorial-1"></script>
+  <script defer src="tabs.js?v=tabs-1"></script>
+  <script defer src="news.js?v=tabs-1"></script>
+  <script defer src="statistics.js?v=tabs-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#stop-title">Skip to the story</a>
   <div id="tour" class="app-shell">
     <header class="topbar">
       <a class="brand" href="https://github.com/jltobias/JupyterLite-PEPFAR-Storymaps" aria-label="PEPFAR StoryMaps repository"><span class="brand-mark" aria-hidden="true">◆</span>PEPFAR <strong>STORYMAPS</strong></a>
-      <span class="edition">A global response, one place at a time</span>
-      <nav class="header-links" aria-label="Project links"><a href="https://github.com/jltobias/JupyterLite-PEPFAR-Storymaps/blob/main/NEWS.md">News ↗</a><a href="https://github.com/jltobias/JupyterLite-PEPFAR-Storymaps/blob/main/REFERENCES.md">Sources ↗</a></nav>
+      <nav class="site-tabs" role="tablist" aria-label="StoryMap sections">
+        <button id="tab-tour" type="button" role="tab" aria-controls="tour-view" aria-selected="true" tabindex="0">Storymap</button>
+        <button id="tab-news" type="button" role="tab" aria-controls="news-view" aria-selected="false" tabindex="-1">News</button>
+        <button id="tab-statistics" type="button" role="tab" aria-controls="statistics-view" aria-selected="false" tabindex="-1">Statistics</button>
+      </nav>
+      <nav class="header-links" aria-label="Project links"><a href="https://github.com/jltobias/JupyterLite-PEPFAR-Storymaps/blob/main/REFERENCES.md">Sources ↗</a></nav>
     </header>
+    <div id="tour-view" class="tour-view tab-view" role="tabpanel" aria-labelledby="tab-tour">
     <nav class="timeline-shell" aria-label="Interactive timeline, 1981 to 2025">
       <div class="timeline-heading"><div><span class="eyebrow">TIME CONTEXT</span><strong id="timeline-current">1981</strong><span id="timeline-date">June 5, 1981</span></div><span class="timeline-endpoints">1981 <span aria-hidden="true">→</span> 2025</span></div>
       <input id="year-slider" type="range" min="1981" max="2025" step="1" value="1981" aria-label="Choose a year between 1981 and 2025">
@@ -55,7 +63,68 @@
         <div class="map-legend"><span class="legend-dot legend-pepfar"></span> PEPFAR history <span class="legend-dot legend-context"></span> HIV response context</div>
       </section>
     </main>
+    </div>
+    <section id="news-view" class="resource-view tab-view" role="tabpanel" aria-labelledby="tab-news" tabindex="0" hidden>
+      <div class="resource-page">
+        <div class="resource-intro">
+          <p class="eyebrow">REPORTING &amp; CONTEXT</p>
+          <h1>PEPFAR in the news</h1>
+          <p>Selected reporting on the program and the wider HIV response, organized by publication year with the newest first. These stories describe events as they were reported; some links may require a subscription.</p>
+          <a href="https://github.com/jltobias/JupyterLite-PEPFAR-Storymaps/blob/main/NEWS.md" target="_blank" rel="noopener noreferrer">Open the full NEWS.md archive ↗</a>
+        </div>
+        <p id="news-status" role="status">Loading news links…</p>
+        <div id="news-list" class="news-list"></div>
+      </div>
+    </section>
+    <section id="statistics-view" class="resource-view tab-view" role="tabpanel" aria-labelledby="tab-statistics" tabindex="0" hidden>
+      <div class="resource-page statistics-page">
+        <div class="resource-intro">
+          <p class="eyebrow">DATA &amp; EVIDENCE</p>
+          <h1>Statistics</h1>
+          <p>Explore global HIV estimates and a selected country comparison. The charts show adult HIV prevalence, which measures the share of people ages 15–49 living with HIV. It is not a measure of new infections or of PEPFAR's effect.</p>
+        </div>
+        <section class="global-stats" aria-labelledby="global-stats-title">
+          <div class="section-heading"><div><p class="eyebrow">GLOBAL PICTURE</p><h2 id="global-stats-title">2025 at a glance</h2></div><a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer">UNAIDS fact sheet ↗</a></div>
+          <div class="stat-cards">
+            <div><strong>41.0m</strong><span>people living with HIV</span></div>
+            <div><strong>1.2m</strong><span>people newly acquiring HIV</span></div>
+            <div><strong>32.1m</strong><span>people accessing treatment</span></div>
+            <div><strong>570k</strong><span>AIDS-related deaths</span></div>
+          </div>
+          <p class="chart-note">UNAIDS global estimates for 2025. These are rounded central estimates; uncertainty ranges and definitions are in the <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer">source fact sheet</a>.</p>
+        </section>
+        <section class="country-dashboard" aria-labelledby="country-title">
+          <div class="section-heading"><div><p class="eyebrow">SELECTED COUNTRIES</p><h2 id="country-title">HIV prevalence over time</h2></div><a href="https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS" target="_blank" rel="noopener noreferrer">World Bank indicator ↗</a></div>
+          <p>Annual estimates for six countries featured in the regional response, 1990–2024. The underlying estimates come from UNAIDS and are published through the World Bank's World Development Indicators.</p>
+          <div class="stats-year-control"><label for="stats-year">Compare a year</label><input id="stats-year" type="range" min="1990" max="2024" value="2024"><output id="stats-year-label" for="stats-year">2024</output></div>
+          <p id="stats-status" role="status">Loading country data…</p>
+          <div class="statistics-grid">
+            <div class="visual-card trend-card"><h3>Country trends, 1990–2024</h3><p>Share of adults ages 15–49 living with HIV (%)</p><div id="stats-trend" class="chart-frame"></div><div id="stats-legend" class="stats-legend"></div></div>
+            <div class="visual-card map-card"><h3>Country comparison map</h3><p>Circle size shows prevalence in <span class="selected-year">2024</span>; positions mark country centers.</p><div id="stats-map" role="region" aria-label="Map of HIV prevalence in six selected countries"></div><p id="stats-map-fallback" class="stats-map-fallback" hidden>The map is unavailable. The chart and table show the same country values.</p></div>
+            <div class="visual-card bars-card"><h3>Prevalence in <span class="selected-year">2024</span></h3><p>Share of adults ages 15–49 living with HIV (%)</p><div id="stats-bars"></div></div>
+          </div>
+          <div class="data-table-wrap"><table id="stats-table"><caption>HIV prevalence in six selected countries for <span class="selected-year">2024</span></caption><thead><tr><th scope="col">Country</th><th scope="col">Prevalence (%), ages 15–49</th></tr></thead><tbody></tbody></table></div>
+          <p class="chart-note">The map shows approximate country centers, not patient or clinic locations. These six countries are examples, not a complete ranking. Values may be revised by the source. <a href="statistics-data.json" download>Download the chart data (JSON)</a>.</p>
+        </section>
+        <section class="data-sources" aria-labelledby="sources-title">
+          <div class="section-heading"><div><p class="eyebrow">GO FURTHER</p><h2 id="sources-title">Where to explore full country-by-country time series</h2></div></div>
+          <p>For complete breakdowns across countries and years, use the source portals below. Their indicators have different definitions and coverage, so compare like with like.</p>
+          <div class="source-grid">
+            <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer"><strong>UNAIDS fact sheet ↗</strong><span>Global and regional estimates, with links to country data.</span></a>
+            <a href="https://aidsinfo.unaids.org/" target="_blank" rel="noopener noreferrer"><strong>UNAIDS AIDSinfo ↗</strong><span>Country-level HIV indicators and time series.</span></a>
+            <a href="https://www.who.int/data/gho/data/themes/hiv-aids" target="_blank" rel="noopener noreferrer"><strong>WHO Global Health Observatory ↗</strong><span>HIV burden, mortality, testing, and response indicators.</span></a>
+            <a href="https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS" target="_blank" rel="noopener noreferrer"><strong>World Bank indicator ↗</strong><span>Download the country prevalence series used in these charts.</span></a>
+            <a href="https://blogs.worldbank.org/en/opendata/3-important-charts-world-aids-day" target="_blank" rel="noopener noreferrer"><strong>World Bank: three AIDS charts ↗</strong><span>Historical context for global infection and mortality trends.</span></a>
+            <a href="https://www.unaids.org/en/UNAIDS-global-AIDS-update-2025" target="_blank" rel="noopener noreferrer"><strong>2025 Global AIDS Update ↗</strong><span>Regional gaps, prevention tools, and financing analysis.</span></a>
+            <a href="https://www.cdc.gov/global-hiv-tb/php/data/index.html" target="_blank" rel="noopener noreferrer"><strong>CDC global HIV and TB data ↗</strong><span>How CDC uses data in PEPFAR-supported programs.</span></a>
+            <a href="https://www.cdc.gov/hiv-data/" target="_blank" rel="noopener noreferrer"><strong>CDC U.S. HIV data ↗</strong><span>United States surveillance and prevention indicators.</span></a>
+            <a href="https://mer.amfar.org/" target="_blank" rel="noopener noreferrer"><strong>amfAR PEPFAR MER database ↗</strong><span>PEPFAR program results for treatment, testing, and prevention.</span></a>
+            <a href="https://data.pepfar.gov/" target="_blank" rel="noopener noreferrer"><strong>PEPFAR data portal ↗</strong><span>Program results and country dashboards.</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
   </div>
-  <noscript><p class="noscript">JavaScript is needed to navigate the map tour. The <a href="https://www.hiv.gov/hiv-basics/overview/history/hiv-and-aids-timeline/">HIV.gov timeline</a> and <a href="https://www.cdc.gov/global-hiv-tb/">CDC Global HIV and TB</a> remain available.</p></noscript>
+  <noscript><p class="noscript">JavaScript is needed to navigate this site. Read the <a href="https://github.com/jltobias/JupyterLite-PEPFAR-Storymaps/blob/main/NEWS.md">PEPFAR news archive</a> or explore the <a href="https://www.unaids.org/en/resources/fact-sheet">UNAIDS fact sheet</a> and <a href="https://www.who.int/data/gho/data/themes/hiv-aids">WHO HIV data</a>.</p></noscript>
 </body>
 </html>

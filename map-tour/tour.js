@@ -231,6 +231,7 @@ function selectStop(index, updateHash = true) {
 stops.forEach((stop, index) => {
   const button = document.createElement("button");
   button.type = "button";
+  button.dataset.stopId = stop.id;
   button.textContent = stop.year + " · " + stop.short;
   button.setAttribute("aria-label", "Stop " + (index + 1) + ": " + stop.title + ", " + stop.place);
   button.addEventListener("click", () => selectStop(index));
@@ -332,3 +333,4 @@ const requestedId = decodeURIComponent(location.hash.replace(/^#stop=/, ""));
 const requestedIndex = stops.findIndex((stop) => stop.id === requestedId);
 selectStop(requestedIndex >= 0 ? requestedIndex : 0, false);
 window.addEventListener("resize", () => { if (map) map.invalidateSize({pan: false}); });
+window.addEventListener("tour:shown", () => { if (map) window.requestAnimationFrame(() => map.invalidateSize({pan: false})); });
