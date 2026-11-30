@@ -10,14 +10,15 @@
 
 This open project is being developed as an interactive, accessible collection of maps, narratives, oral histories, archival material, videos, and data visualizations. The aim is to help a global audience—including communities, researchers, educators, and public-health and agency staff—understand the epidemic's history and the role of PEPFAR in the wider response.
 
-> **Project status:** The Map Tour above is the first project-specific experience. Jupyter Book and JupyterLite deployments are still in development. Other links below open upstream tools and evidence sources; they are examples and research destinations, not completed PEPFAR StoryMaps.
+> **Project status:** The live site includes a Map Tour, a News archive, and a Statistics dashboard. Jupyter Book and JupyterLite deployments are still in development. Other links below open upstream tools and evidence sources; they are examples and research destinations, not completed PEPFAR StoryMaps.
 
 ## Explore
 
 | Experience | Open |
 | --- | --- |
 | **PEPFAR Map Tour** | [Explore the live, source-linked map tour](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/) — follow dated stops across places that shaped PEPFAR and the HIV response. |
-| **PEPFAR news** | [Browse selected news coverage](NEWS.md) — reporting from 2003 onward, grouped by year with the newest first. |
+| **PEPFAR news** | [Browse the News tab](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/#news) or [read NEWS.md](NEWS.md) — reporting from 2003 onward, grouped by year with the newest first. |
+| **HIV statistics** | [Explore the Statistics tab](https://jltobias.github.io/JupyterLite-PEPFAR-Storymaps/#statistics) — switch global indicators, inspect uncertainty bands and regional change, select countries on a worldwide map, compare six country trends, and follow links to full data portals. [Sources and methods](map-tour/STATISTICS_SOURCES.md). |
 | **Jupyter Book** | [Jupyter Book documentation](https://jupyterbook.org/) — the framework intended for the project's narrative and reproducible research book. |
 | **JupyterLite Lab** | [Try JupyterLite Lab](https://jupyterlite.readthedocs.io/en/stable/try/lab) — run notebooks in the browser; this is the upstream demo. |
 | **StoryMap Tour Explorer** | [Try JupyterGIS in JupyterLite](https://jupytergis.readthedocs.io/en/latest/lite/lab/index.html) · [JupyterGIS interface and first-layers tour](https://jupytergis.readthedocs.io/en/latest/getting_started/index.html) · [ArcGIS StoryMaps](https://storymaps.arcgis.com/) |
