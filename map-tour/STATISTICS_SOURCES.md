@@ -1,6 +1,6 @@
 # Statistics tab: sources and methods
 
-Checked November 30, 2026. The Statistics tab shows HIV epidemiology alongside the PEPFAR history tour. None of the charts estimate the causal effect of PEPFAR. UNAIDS and World Bank may revise historical estimates; compare source vintage and indicator definitions before combining series.
+Checked December 4, 2026. The Statistics tab shows HIV epidemiology and PEPFAR program results alongside the history tour. None of the charts estimate the causal effect of PEPFAR. UNAIDS, World Bank, and amfAR data have different definitions and reporting periods; do not combine their values as though they measured the same population.
 
 ## Global charts and headline figures
 
@@ -16,7 +16,14 @@ Checked November 30, 2026. The Statistics tab shows HIV epidemiology alongside t
 - **Locations:** Three-letter country codes join to the [World Bank Country API](https://api.worldbank.org/v2/country?format=json&per_page=400) reference latitude and longitude. These approximate points do not show the geographic distribution of HIV or identify patients and clinics. The 2025 snapshot contains 138 countries with published values and coordinates; the four-year extract contains 144 countries with at least one mapped value.
 - **Rendering:** [Leaflet](https://leafletjs.com/) displays the markers over tiles credited to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Marker size and color classify the published prevalence percentage, not the number of people living with HIV.
 
-## Six-country comparison
+## amfAR MER: PEPFAR-supported treatment
+
+- **Source and definition:** amfAR, [PEPFAR Monitoring, Evaluation, and Reporting Database](https://mer.amfar.org/) and its [database overview and indicator directory](https://mer.amfar.org/about/database), indicator [`TX_CURR`](https://mer.amfar.org/location/World/TX_CURR). The country pages label this measure “Total on ART under PEPFAR.” See the [FY2025 PEPFAR MER indicator guidance](https://www.state.gov/pepfar-fiscal-year-2025-monitoring-evaluation-and-reporting-mer-indicators/) and the [amfAR-hosted MER 2.8.2 guide](https://mer.amfar.org/MER_manual_2.8.2.pdf) for definitions and reporting rules. `TX_CURR` is a count of adults and children currently receiving antiretroviral therapy at the end of the reporting period; it is not the estimated number of all people living with HIV or the number of new treatment starts.
+- **Extract and aggregation:** [`scripts/build_amfar_mer_data.py`](../scripts/build_amfar_mer_data.py) downloads each country's `TX_CURR` **District Results** CSV from amfAR's page-level download endpoint. It selects Q4 rows for fiscal years 2021–2025 and sums the reported `VALUE` field across district-result rows within each country and fiscal year. It does not add Q1–Q4 results, which would double-count a point-in-time treatment measure. The committed [`amfar-mer-data.json`](amfar-mer-data.json) records the CSV URL and SHA-256 digest for each country. The six country totals were cross-checked against amfAR's national dashboard series on December 4, 2026.
+- **Display:** The line chart indexes each country to its own FY2021 Q4 count (`selected-year count ÷ FY2021 Q4 count × 100`) to show within-country change. The bars and table show reported people on ART for the selected Q4. These are six examples—Botswana, Lesotho, South Africa, Uganda, Zambia, and Kenya—not a complete PEPFAR total or a treatment-coverage percentage. Raw country sizes differ substantially.
+- **Interpretation:** amfAR [notes for the 2025 program-status analysis](https://mer.amfar.org/impact_2025) warn that aggregate changes can reflect both service changes and non-reporting by disrupted facilities or partners. This chart makes no causal claim about a change from FY2024 to FY2025. Consult the source for facility reporting and detailed disaggregations. The CSV extract was retrieved December 4, 2026; amfAR may revise it.
+
+## Six-country prevalence comparison
 
 The separate 1990–2024 chart, map, bars, and table use the [World Bank indicator `SH.DYN.AIDS.ZS`](https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS), which is based on UNAIDS estimates of adult HIV prevalence. The committed [`statistics-data.json`](statistics-data.json) was retrieved November 30, 2026 from the [World Bank API](https://api.worldbank.org/v2/country/BWA;LSO;ZAF;UGA;ZMB;KEN/indicator/SH.DYN.AIDS.ZS?date=1990%3A2024&format=json&per_page=500); the API reported its last update as November 11, 2026. Botswana, Lesotho, South Africa, Uganda, Zambia, and Kenya are selected examples, not a complete ranking. Their map markers are approximate country centers.
 
