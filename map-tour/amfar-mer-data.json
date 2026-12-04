@@ -1,0 +1,101 @@
+{
+  "source": "amfAR PEPFAR Monitoring, Evaluation, and Reporting Database",
+  "sourceUrl": "https://mer.amfar.org/",
+  "indicator": "TX_CURR",
+  "measure": "Number of adults and children currently receiving antiretroviral therapy under PEPFAR support",
+  "period": "Fiscal-year fourth quarter (Q4) result; not a sum of quarters",
+  "retrieved": "2026-12-04",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "countries": [
+    {
+      "code": "BWA",
+      "name": "Botswana",
+      "indicatorPage": "https://mer.amfar.org/location/Botswana/TX_CURR",
+      "downloadUrl": "https://mer.amfar.org/download?country=Botswana&page=TX_CURR&format=csv&level=Results",
+      "csvSha256": "996ba36df5cde09f293adeb4c6cf8c653017c5025899aa30ff8791aa45f9c56c",
+      "values": {
+        "2021": 157995,
+        "2022": 163654,
+        "2023": 168224,
+        "2024": 194536,
+        "2025": 188178
+      }
+    },
+    {
+      "code": "LSO",
+      "name": "Lesotho",
+      "indicatorPage": "https://mer.amfar.org/location/Lesotho/TX_CURR",
+      "downloadUrl": "https://mer.amfar.org/download?country=Lesotho&page=TX_CURR&format=csv&level=Results",
+      "csvSha256": "7aab4a1b6aee96df9133a36fbab914b5e450a616888c8d62e8814b59c056f02b",
+      "values": {
+        "2021": 230652,
+        "2022": 232121,
+        "2023": 238216,
+        "2024": 243264,
+        "2025": 239166
+      }
+    },
+    {
+      "code": "ZAF",
+      "name": "South Africa",
+      "indicatorPage": "https://mer.amfar.org/location/South%20Africa/TX_CURR",
+      "downloadUrl": "https://mer.amfar.org/download?country=South+Africa&page=TX_CURR&format=csv&level=Results",
+      "csvSha256": "0bb865847a13113d0002fd1b6e8c34d9991266b881c8841813b33f0ac73fc429",
+      "values": {
+        "2021": 5085520,
+        "2022": 5102715,
+        "2023": 5250831,
+        "2024": 5336047,
+        "2025": 5241166
+      }
+    },
+    {
+      "code": "UGA",
+      "name": "Uganda",
+      "indicatorPage": "https://mer.amfar.org/location/Uganda/TX_CURR",
+      "downloadUrl": "https://mer.amfar.org/download?country=Uganda&page=TX_CURR&format=csv&level=Results",
+      "csvSha256": "c43c996d36057db41a9519e8f44079022e19464f6d87025dfafed7fd69036462",
+      "values": {
+        "2021": 1245151,
+        "2022": 1292876,
+        "2023": 1356713,
+        "2024": 1416800,
+        "2025": 1446472
+      }
+    },
+    {
+      "code": "ZMB",
+      "name": "Zambia",
+      "indicatorPage": "https://mer.amfar.org/location/Zambia/TX_CURR",
+      "downloadUrl": "https://mer.amfar.org/download?country=Zambia&page=TX_CURR&format=csv&level=Results",
+      "csvSha256": "d1519f33f1f508ba42f3b96525e8afa7e56430fad76297554b081d9601f2d8c7",
+      "values": {
+        "2021": 1130607,
+        "2022": 1194915,
+        "2023": 1203609,
+        "2024": 1254010,
+        "2025": 1205265
+      }
+    },
+    {
+      "code": "KEN",
+      "name": "Kenya",
+      "indicatorPage": "https://mer.amfar.org/location/Kenya/TX_CURR",
+      "downloadUrl": "https://mer.amfar.org/download?country=Kenya&page=TX_CURR&format=csv&level=Results",
+      "csvSha256": "0b2fd3448ab4942f793691ca02ccc544e70bfcba298f8942551c62b56db82040",
+      "values": {
+        "2021": 1242070,
+        "2022": 1276951,
+        "2023": 1305392,
+        "2024": 1336300,
+        "2025": 1324452
+      }
+    }
+  ]
+}
