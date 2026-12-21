@@ -143,7 +143,7 @@ const stopMedia = {
     video: {title: "PEPFAR at 20: The History and Impact", url: "https://www.youtube.com/watch?v=JZKEzTZ28PA", credit: "George W. Bush Presidential Center, 2023 · premiered at a Washington, D.C., anniversary event"}
   },
   "botswana-2025": {
-    photo: {file: "Infers Group Arting Health 2018 Science Communication Sexual Health HIV funded by the welcome trust 6045x4797.jpg", author: "James-Alex Matthews, on behalf of Infers Group", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", caption: "HIV and treatment awareness mural in Gaborone, 2019; a local illustration, not the 2025 Gold Tier ceremony.", alt: "Street art in Gaborone depicting HIV and antiretroviral treatment awareness"},
+    photo: {file: "Infers Group Arting Health 2018 Science Communication Sexual Health HIV funded by the welcome trust 6045x4797.jpg", author: "James-Alex Matthews for Infers Group; mural by Refilwe Bantle Wale, concept by Abraham Mamela", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", caption: "HIV and treatment awareness mural in Gaborone, 2019; a local illustration, not the 2025 Gold Tier ceremony.", alt: "Street art in Gaborone depicting HIV and antiretroviral treatment awareness"},
     video: {title: "Elimination of Mother-to-Child Transmission of HIV: Experience from Botswana", url: "https://www.youtube.com/watch?v=zbuKWftPWhA", credit: "LabCoP ECHO, 2024 · Botswana's progress before Gold Tier certification"}
   }
 };
