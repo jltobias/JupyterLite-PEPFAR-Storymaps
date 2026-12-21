@@ -49,6 +49,8 @@ The splash illustration above is original artwork created for this repository. I
 
 The Statistics tab uses attributed extracts from UNAIDS, World Bank, and [amfAR's PEPFAR MER database](https://mer.amfar.org/). Its amfAR `TX_CURR` results come from PEPFAR program reporting and are shown as fiscal-year Q4 counts for six selected countries. [Statistics sources and methods](map-tour/STATISTICS_SOURCES.md) records the extraction, reporting periods, and interpretation limits.
 
+The [source and rights audit](RIGHTS_AUDIT.md) records the license or permissions status of the displayed data, photographs, maps, news links, and software. The UNAIDS spreadsheet extract needs a separate reuse-rights check; the report's Creative Commons license should not be assumed to cover that spreadsheet. No repository-wide CC0 dedication applies to third-party content.
+
 Core references for the historical and data context:
 
 See the [research references](REFERENCES.md) for the supplied CRANE Survey publications and studies of PEPFAR outcomes, policy, and funding disruptions. These papers are background for future stories; the current tour's stop-specific citations are in [Map Tour sources](map-tour/SOURCES.md).
